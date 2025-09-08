@@ -1,0 +1,92 @@
+body {
+  background-color: hsl(0, 2%, 12%);
+}
+
+.main-container {
+  display: flex;
+  justify-content: center; /* centers child container horizontally */
+  margin-top: 20px;        /* spacing from top */
+}
+
+.container {
+  display: flex;           /* side by side layout */
+  align-items: flex-start; /* top alignment */
+  gap: 20px;               /* space between arena & score */
+}
+
+.arena {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  background-color: #414040;
+  border: 2px solid #2d2b2b;
+  overflow: hidden;        /* snake stays inside arena */
+}
+
+/* Snake segments with a little smooth transition */
+.snake {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: limegreen;
+  border-radius: 4px;
+  transition: all 0.1s linear; /* smooth movement */
+}
+
+/* Normal Food – pulsing effect */
+.Food {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: red;
+  border-radius: 50%;
+  animation: pulseFood 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes pulseFood {
+  from { transform: scale(1); opacity: 1; }
+  to   { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* Rare Growfood – glowing blue gem effect */
+.growfood {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: hsl(241, 100%, 52%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px hsl(241, 100%, 70%), 0 0 20px hsl(241, 100%, 60%);
+  animation: glowPulse 1s infinite alternate ease-in-out;
+}
+
+@keyframes glowPulse {
+  from { transform: scale(1); box-shadow: 0 0 10px hsl(241, 100%, 70%); }
+  to   { transform: scale(1.3); box-shadow: 0 0 25px hsl(241, 100%, 60%); }
+}
+
+/* Score Styling */
+.Score {
+  color: red;
+  font-size: 24px;
+  font-family: "Press Start 2P", monospace; /* retro vibe if available */
+  text-shadow: 0 0 5px #ff0000;
+}
+
+/* Game Over Text */
+.game-over {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  font-family: "Press Start 2P", monospace;
+  color: white;
+  text-shadow: 0 0 10px red;
+  animation: flicker 1s infinite alternate;
+}
+
+@keyframes flicker {
+  from { opacity: 1; }
+  to   { opacity: 0.5; }
+}
+
